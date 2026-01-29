@@ -1,0 +1,42 @@
+<div class="dashboard">
+  <h1>Sales Dashboard</h1>
+  <p class="subtitle">Track your sales performance and metrics | Angular 21</p>
+
+  <div class="metrics-grid">
+    <div *ngFor="let metric of metrics" class="metric-card">
+      <h3>{{ metric.title }}</h3>
+      <p class="metric-value">{{ metric.value }}</p>
+      <p class="metric-change" [class.positive]="metric.isPositive" [class.negative]="!metric.isPositive">
+        {{ metric.change }}
+      </p>
+    </div>
+  </div>
+
+  <div class="recent-sales">
+    <h2>Recent Sales</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sale of recentSales">
+          <td><strong>{{ sale.id }}</strong></td>
+          <td>{{ sale.customer }}</td>
+          <td>{{ sale.amount }}</td>
+          <td>{{ sale.date }}</td>
+          <td>
+            <span class="status" [class.completed]="sale.status === 'Completed'" [class.pending]="sale.status === 'Pending'">
+              {{ sale.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="reports">
+  <div class="header">
+    <div>
+      <h1>Sales Reports</h1>
+      <p class="subtitle">Comprehensive sales analytics and insights | Angular 21</p>
+    </div>
+    <div class="period-selector">
+      <label>Period:</label>
+      <select [(ngModel)]="selectedPeriod">
+        <option *ngFor="let period of reportPeriods" [value]="period">{{ period }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="icon">📊</div>
+      <div class="content">
+        <h3>Total Sales</h3>
+        <p class="value">{{ reportData.totalSales }}</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="icon">💵</div>
+      <div class="content">
+        <h3>Total Revenue</h3>
+        <p class="value">{{ reportData.totalRevenue }}</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="icon">📈</div>
+      <div class="content">
+        <h3>Avg. Order Value</h3>
+        <p class="value">{{ reportData.averageOrderValue }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="regional-performance">
+    <h2>Regional Performance</h2>
+    <div class="region-list">
+      <div *ngFor="let region of regionalData" class="region-item">
+        <div class="region-header">
+          <h3>{{ region.region }}</h3>
+          <span class="region-percentage">{{ region.percentage }}%</span>
+        </div>
+        <div class="region-stats">
+          <div class="stat">
+            <span class="label">Sales:</span>
+            <span class="value">{{ region.sales }}</span>
+          </div>
+          <div class="stat">
+            <span class="label">Revenue:</span>
+            <span class="value">{{ region.revenue }}</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="region.percentage"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

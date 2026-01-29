@@ -1,0 +1,32 @@
+{
+  "name": "angular-microfrontend-demo",
+  "version": "1.0.0",
+  "description": "Microfrontend architecture with Angular 21 and Angular 19",
+  "scripts": {
+    "install:all": "npm run install:shell && npm run install:sales && npm run install:order",
+    "install:shell": "cd shell && npm install --legacy-peer-deps",
+    "install:sales": "cd sales-mfe && npm install --legacy-peer-deps",
+    "install:order": "cd order-mfe && npm install --legacy-peer-deps",
+    "start:shell": "cd shell && npm start",
+    "start:sales": "cd sales-mfe && npm start",
+    "start:order": "cd order-mfe && npm start",
+    "start:all": "concurrently \"npm run start:shell\" \"npm run start:sales\" \"npm run start:order\"",
+    "build:all": "npm run build:shell && npm run build:sales && npm run build:order",
+    "build:shell": "cd shell && npm run build",
+    "build:sales": "cd sales-mfe && npm run build",
+    "build:order": "cd order-mfe && npm run build",
+    "clean": "npm run clean:root && npm run clean:shell && npm run clean:sales && npm run clean:order",
+    "clean:root": "if exist node_modules rmdir /s /q node_modules",
+    "clean:shell": "cd shell && if exist node_modules rmdir /s /q node_modules && if exist dist rmdir /s /q dist && if exist .angular rmdir /s /q .angular",
+    "clean:sales": "cd sales-mfe && if exist node_modules rmdir /s /q node_modules && if exist dist rmdir /s /q dist && if exist .angular rmdir /s /q .angular",
+    "clean:order": "cd order-mfe && if exist node_modules rmdir /s /q node_modules && if exist dist rmdir /s /q dist && if exist .angular rmdir /s /q .angular",
+    "clean:install": "npm run clean && npm run install:all",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down",
+    "docker:restart": "docker-compose down && docker-compose up -d"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

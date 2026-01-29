@@ -1,0 +1,92 @@
+<div class="order-details">
+  <div class="breadcrumb">
+    <a routerLink="/order/list">← Back to Orders</a>
+  </div>
+
+  <div class="details-header">
+    <h1>Order Details</h1>
+    <span class="order-id">{{ orderDetails.id }}</span>
+  </div>
+  <p class="subtitle">Complete order information | Angular 19</p>
+
+  <div class="details-grid">
+    <!-- Customer Information -->
+    <div class="info-card">
+      <h2>👤 Customer Information</h2>
+      <div class="info-row">
+        <span class="label">Name:</span>
+        <span class="value">{{ orderDetails.customer }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Email:</span>
+        <span class="value">{{ orderDetails.email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Phone:</span>
+        <span class="value">{{ orderDetails.phone }}</span>
+      </div>
+    </div>
+
+    <!-- Product Information -->
+    <div class="info-card">
+      <h2>📦 Product Information</h2>
+      <div class="info-row">
+        <span class="label">Product:</span>
+        <span class="value">{{ orderDetails.product }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Quantity:</span>
+        <span class="value">{{ orderDetails.quantity }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Price:</span>
+        <span class="value">{{ orderDetails.price }}</span>
+      </div>
+    </div>
+
+    <!-- Shipping Address -->
+    <div class="info-card">
+      <h2>🏠 Shipping Address</h2>
+      <div class="address">
+        <p>{{ orderDetails.shippingAddress.street }}</p>
+        <p>{{ orderDetails.shippingAddress.city }}, {{ orderDetails.shippingAddress.state }} {{ orderDetails.shippingAddress.zip }}</p>
+        <p>{{ orderDetails.shippingAddress.country }}</p>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="info-card">
+      <h2>💵 Order Summary</h2>
+      <div class="info-row">
+        <span class="label">Subtotal:</span>
+        <span class="value">{{ orderDetails.subtotal }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Tax:</span>
+        <span class="value">{{ orderDetails.tax }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Shipping:</span>
+        <span class="value">{{ orderDetails.shipping }}</span>
+      </div>
+      <div class="info-row total">
+        <span class="label">Total:</span>
+        <span class="value">{{ orderDetails.total }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Timeline -->
+  <div class="timeline-section">
+    <h2>📅 Order Timeline</h2>
+    <div class="timeline">
+      <div *ngFor="let item of timeline; let last = last" class="timeline-item" [class.last]="last">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <h3>{{ item.event }}</h3>
+          <p>{{ item.date }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

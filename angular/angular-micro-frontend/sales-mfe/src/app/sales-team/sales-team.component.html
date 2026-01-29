@@ -1,0 +1,68 @@
+<div class="team">
+  <h1>Sales Team</h1>
+  <p class="subtitle">Meet our high-performing sales team | Angular 21</p>
+
+  <div class="team-grid">
+    <div *ngFor="let member of teamMembers" class="team-card">
+      <div class="avatar">{{ member.avatar }}</div>
+      <div class="member-info">
+        <h2>{{ member.name }}</h2>
+        <p class="role">{{ member.role }}</p>
+      </div>
+      
+      <div class="performance-section">
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Sales</span>
+            <span class="stat-value">{{ member.sales }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Target</span>
+            <span class="stat-value">{{ member.target }}</span>
+          </div>
+        </div>
+        
+        <div class="performance-bar">
+          <div class="performance-fill" 
+               [class]="getPerformanceClass(getPerformancePercentage(member.sales, member.target))"
+               [style.width.%]="getPerformancePercentage(member.sales, member.target)">
+          </div>
+        </div>
+        
+        <div class="performance-label">
+          <span>Performance:</span>
+          <span class="percentage" [class]="getPerformanceClass(getPerformancePercentage(member.sales, member.target))">
+            {{ getPerformancePercentage(member.sales, member.target) }}%
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-summary">
+    <h2>Team Summary</h2>
+    <div class="summary-stats">
+      <div class="summary-item">
+        <span class="summary-icon">👥</span>
+        <div>
+          <h3>Total Members</h3>
+          <p>{{ teamMembers.length }}</p>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">🎯</span>
+        <div>
+          <h3>Team Target</h3>
+          <p>{{ getTotalTarget() }} deals</p>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">✅</span>
+        <div>
+          <h3>Completed Sales</h3>
+          <p>{{ getTotalSales() }} deals</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

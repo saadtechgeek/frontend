@@ -1,0 +1,76 @@
+<div class="tracking">
+  <h1>Order Tracking</h1>
+  <p class="subtitle">Track your order in real-time | Angular 19</p>
+
+  <div class="tracking-search">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="trackingNumber" 
+        placeholder="Enter your order ID (e.g., ORD-1001)"
+        (keyup.enter)="trackOrder()"
+        class="search-input">
+      <button (click)="trackOrder()" class="search-btn">Track Order</button>
+    </div>
+  </div>
+
+  <div *ngIf="isSearched && !trackingResult" class="not-found">
+    <div class="not-found-icon">🔍</div>
+    <h2>Order Not Found</h2>
+    <p>We couldn't find an order with that tracking number.</p>
+    <p>Please check your order ID and try again.</p>
+    <button (click)="reset()" class="reset-btn">Try Again</button>
+  </div>
+
+  <div *ngIf="trackingResult" class="tracking-results">
+    <div class="result-header">
+      <div class="status-card">
+        <h2>Current Status</h2>
+        <p class="status">{{ trackingResult.status }}</p>
+        <p class="location">📍 {{ trackingResult.currentLocation }}</p>
+      </div>
+      
+      <div class="delivery-info">
+        <div class="info-item">
+          <span class="icon">📦</span>
+          <div>
+            <h3>Order ID</h3>
+            <p>{{ trackingResult.orderId }}</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">🚚</span>
+          <div>
+            <h3>Carrier</h3>
+            <p>{{ trackingResult.carrier }}</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">📅</span>
+          <div>
+            <h3>Est. Delivery</h3>
+            <p>{{ trackingResult.estimatedDelivery }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracking-timeline">
+      <h2>Tracking History</h2>
+      <div class="events">
+        <div *ngFor="let event of trackingResult.trackingEvents; let last = last" 
+             class="event-item" 
+             [class.last]="last">
+          <div class="event-marker"></div>
+          <div class="event-content">
+            <h3>{{ event.event }}</h3>
+            <p class="event-location">{{ event.location }}</p>
+            <p class="event-date">{{ event.date }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button (click)="reset()" class="track-another-btn">Track Another Order</button>
+  </div>
+</div>

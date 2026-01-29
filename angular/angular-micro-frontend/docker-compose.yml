@@ -1,0 +1,119 @@
+version: '3.8'
+
+services:
+  # Nginx Reverse Proxy
+  nginx:
+    build: ./nginx
+    container_name: mfe-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - shell
+      - sales-1
+      - sales-2
+      - sales-3
+      - order-1
+      - order-2
+      - order-3
+    networks:
+      - mfe-network
+    restart: unless-stopped
+
+  # Shell Application (Host)
+  shell:
+    build: ./shell
+    container_name: mfe-shell
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Sales Microfrontend - Replica 1
+  sales-1:
+    build: ./sales-mfe
+    container_name: mfe-sales-1
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Sales Microfrontend - Replica 2
+  sales-2:
+    build: ./sales-mfe
+    container_name: mfe-sales-2
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Sales Microfrontend - Replica 3
+  sales-3:
+    build: ./sales-mfe
+    container_name: mfe-sales-3
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Order Microfrontend - Replica 1
+  order-1:
+    build: ./order-mfe
+    container_name: mfe-order-1
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Order Microfrontend - Replica 2
+  order-2:
+    build: ./order-mfe
+    container_name: mfe-order-2
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Order Microfrontend - Replica 3
+  order-3:
+    build: ./order-mfe
+    container_name: mfe-order-3
+    networks:
+      - mfe-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  mfe-network:
+    driver: bridge
+
+# Optional: Volumes for logs
+# volumes:
+#   nginx-logs:
